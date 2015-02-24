@@ -1,19 +1,21 @@
-# Nunjucks
+# Template engines
 
-## Install dependencies
+## Nunjucks
+
+### Install dependencies
 
 ```sh
 npm install --save-dev gulp-nunjucks-render
 ```
 
-## Generate HTML files from Jade
+### Generate HTML files from Jade
 
 ```sh
 ./node_modules/gulp-jade/node_modules/.bin/jade app/index.jade --pretty
 ./node_modules/gulp-jade/node_modules/.bin/jade app/elements --pretty
 ```
 
-## Create a `nunjucks` task to `gulp/tasks/nunjucks.js`
+### Create a `nunjucks` task to `gulp/tasks/nunjucks.js`
 
 ```js
 'use strict';
@@ -33,21 +35,21 @@ module.exports = function (gulp, plugins, config) { return function () {
 };};
 ```
 
-## Edit `views` task in `gulpfile.js`
+### Edit `views` task in `gulpfile.js`
 
 ```diff
 -gulp.task('views', getTask('jade'));
 +gulp.task('views', getTask('nunjucks'));
 ```
 
-## Edit `serve` task in `gulp/tasks/serve.js`
+### Edit `serve` task in `gulp/tasks/serve.js`
 
 ```diff
 -gulp.watch('app/**/*.{jade,md}', ['views', reload]);
 +gulp.watch('app/**/*.html', ['views', reload]);
 ```
 
-## Edit `wiredep` task in `gulp/tasks/wiredep.js`
+### Edit `wiredep` task in `gulp/tasks/wiredep.js`
 
 ```diff
 -gulp.src('app/layouts/*.jade')
