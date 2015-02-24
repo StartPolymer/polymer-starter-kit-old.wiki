@@ -9,31 +9,38 @@
 
 ## Disable Jade
 
-### Comment out Jade task in `gulpfile.js`
+### Comment out Views task in `gulpfile.js`
 
 ```diff
 gulp.task('serve', [
--    'jade',
-+//    'jade',
+-    'views',
++//    'views',
 ```
 
 ```diff
 gulp.task('default', ['clean'], function (cb) {
   require('run-sequence')(
--    'jade',
-+//    'jade',
+-    'views',
++//    'views',
 ```
 
-### Change `path` in copy task `gulp/tasks/copy.js`
+### Change `rootDir` in copy task `gulp/tasks/copy.js`
 
 ```diff
--var path = '.tmp'; // '.tmp' for Jade, 'app' for disabled Jade
-+var path = 'app'; // '.tmp' for Jade, 'app' for disabled Jade
+-var rootDir = '.tmp'; // '.tmp' for Jade, 'app' for disabled Jade
++var rootDir = 'app'; // '.tmp' for Jade, 'app' for disabled Jade
 ```
 
 ### Comment out `gulp.watch` in `gulp/tasks/serve.js`
 
 ```diff
--gulp.watch('app/**/*.{jade,md}', ['jade', reload]);
-+//gulp.watch('app/**/*.{jade,md}', ['jade', reload]);
+-gulp.watch('app/**/*.{jade,md}', ['views', reload]);
++//gulp.watch('app/**/*.{jade,md}', ['views', reload]);
+```
+
+### Change path for HTML in wiredep task `gulp/tasks/wiredep.js`
+
+```diff
+-gulp.src('app/layouts/*.jade')
++gulp.src('app/*.html')
 ```
