@@ -9,7 +9,7 @@
 
 ## Disable Jade
 
-### Comment out Views task in `gulpfile.js`
+### Comment out `views` task in `gulpfile.js`
 
 ```diff
 gulp.task('serve', [
@@ -24,7 +24,7 @@ gulp.task('default', ['clean'], function (cb) {
 +//    'views',
 ```
 
-### Change `rootDir` in copy task `gulp/tasks/copy.js`
+### Change `rootDir` in `copy` task `gulp/tasks/copy.js`
 
 ```diff
 -var rootDir = '.tmp'; // '.tmp' for Jade, 'app' for disabled Jade
@@ -38,7 +38,7 @@ gulp.task('default', ['clean'], function (cb) {
 +//gulp.watch('app/**/*.{jade,md}', ['views', reload]);
 ```
 
-### Change path for HTML in wiredep task `gulp/tasks/wiredep.js`
+### Change path for HTML in `wiredep` task `gulp/tasks/wiredep.js`
 
 ```diff
 -gulp.src('app/layouts/*.jade')
