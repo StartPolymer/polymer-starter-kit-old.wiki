@@ -1,6 +1,6 @@
 # How to disable Jade
 
-## Generate HTML files
+## Generate HTML files from Jade
 
 ```sh
 ./node_modules/gulp-jade/node_modules/.bin/jade app/index.jade --pretty
