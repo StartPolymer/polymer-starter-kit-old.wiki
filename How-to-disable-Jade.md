@@ -27,8 +27,8 @@ gulp.task('default', ['clean'], function (cb) {
 ### Change `rootDir` in `copy` task `gulp/tasks/copy.js`
 
 ```diff
--var rootDir = '.tmp'; // '.tmp' for Jade, 'app' for disabled Jade
-+var rootDir = 'app'; // '.tmp' for Jade, 'app' for disabled Jade
+-var rootDir = '.tmp';
++var rootDir = 'app';
 ```
 
 ### Comment out `gulp.watch` in `gulp/tasks/serve.js`
