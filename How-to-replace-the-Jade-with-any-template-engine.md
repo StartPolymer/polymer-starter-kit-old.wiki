@@ -15,7 +15,7 @@ npm install --save-dev gulp-nunjucks-render
 ./node_modules/gulp-jade/node_modules/.bin/jade app/elements --pretty
 ```
 
-### Create a `nunjucks` task to `gulp/tasks/nunjucks.js`
+### Create a `nunjucks` task to `gulp/tasks/views-nunjucks.js`
 
 ```js
 'use strict';
@@ -38,8 +38,8 @@ module.exports = function (gulp, plugins, config) { return function () {
 ### Edit `views` task in `gulpfile.js`
 
 ```diff
--gulp.task('views', getTask('jade'));
-+gulp.task('views', getTask('nunjucks'));
+-gulp.task('views', getTask('views-jade'));
++gulp.task('views', getTask('views-nunjucks'));
 ```
 
 ### Edit `serve` task in `gulp/tasks/serve.js`
